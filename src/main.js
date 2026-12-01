@@ -73,7 +73,6 @@ root.addEventListener('click',event=>{
     if (confirmed) {
       reset();
     }
-
     return;
   }
 
