@@ -7,7 +7,7 @@ import { welcome, concern, details, questions, summary, post, privacy } from './
 let state=defaultState();
 let returnTo='welcome';
 const root=document.querySelector('#app');
-const views={welcome,concern,details,questions,summary,post,privacy,evaluation:evaluationGuide};
+const views={welcome,concern,details,questions,summary,post,privacy};
 
 function showNotice(message) { state.notice=message; render(); }
 function go(screen) {
