@@ -1,0 +1,11 @@
+{
+  "name": "before-the-visit",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A student-controlled appointment preparation prototype",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python3 -m http.server 8000"
+  }
+}
