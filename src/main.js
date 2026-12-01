@@ -3,7 +3,6 @@ import { defaultState, adjustCategory, createDraft, buildExport, steps, nextScre
 import { safeDownload } from './lib/dom.js';
 import { shell } from './components/layout.js';
 import { welcome, concern, details, questions, summary, post, privacy } from './components/screens.js';
-import { evaluationGuide } from './components/evaluation.js';
 
 let state=defaultState();
 let returnTo='welcome';
