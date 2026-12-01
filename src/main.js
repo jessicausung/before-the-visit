@@ -64,7 +64,22 @@ function action(name) {
 root.addEventListener('click',event=>{
  const target=event.target.closest('button');if(!target)return;
  if(target.dataset.mode){state.mode=target.dataset.mode;render();return;}
- if(target.dataset.nav){if(target.dataset.nav==='welcome'&&state.screen!=='welcome'){if(!window.confirm('Return to the welcome screen? Your current entries will remain in this tab.'))return;}go(target.dataset.nav);return;}
+ if (target.dataset.nav) {
+  if (target.dataset.nav === 'welcome') {
+    const confirmed = window.confirm(
+      'Start over? This will delete all your entered information.'
+    );
+
+    if (confirmed) {
+      reset();
+    }
+
+    return;
+  }
+
+  go(target.dataset.nav);
+  return;
+}
  if(target.dataset.action){action(target.dataset.action);return;}
  if(target.dataset.remove!==undefined){state.questions.splice(Number(target.dataset.remove),1);if(!state.questions.length)state.questions=[''];state.summary=null;render();return;}
  if(target.dataset.suggestion!==undefined){const q=commonQuestions[Number(target.dataset.suggestion)];if(!state.questions.includes(q)){const empty=state.questions.findIndex(x=>!x.trim());if(empty>=0)state.questions[empty]=q;else state.questions.push(q);state.summary=null;}render();}
