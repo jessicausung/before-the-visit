@@ -57,9 +57,7 @@ function action(name) {
   case 'save-post':safeDownload(fileName('post-visit-notes'),state.postNotes||'No follow-up notes entered.');showNotice('Post-visit notes downloaded.');break;
   case 'finish':if(window.confirm('Clear all entered information from this tab? Any downloaded files will remain on your device.'))reset();break;
   case 'privacy':returnTo=state.screen;go('privacy');break;
-  case 'evaluation':returnTo=state.screen;go('evaluation');break;
   case 'return':go(returnTo==='privacy'||returnTo==='evaluation'?'welcome':returnTo);break;
-  case 'download-evaluation':downloadEvaluation();break;
   default:break;
  }
 }
