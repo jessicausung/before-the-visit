@@ -43,6 +43,7 @@ export function shell(state, content) {
 
             <div class="side-tip">
                 Your words. Your choice. Nothing is shared automatically.
+            </div>
         </aside>
     `;
 
